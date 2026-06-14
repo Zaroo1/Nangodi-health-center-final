@@ -3,26 +3,16 @@
    AUTHENTICATION SYSTEM
 ========================================== */
 
-/*
-=================================================
-IMPORTANT
-=================================================
-
-Replace this with your Apps Script URL
-
-Example:
-
-https://script.google.com/macros/s/XXXX/exec
-
-=================================================
-*/
-
 const API_URL =
 "https://script.google.com/macros/s/AKfycbxA2cmgUZAlbcQahTgOQcfilup2SQxlnkFOI8VT-mMVrrXnCUOpU-DKgB5meRBuRoTWsQ/exec";
 
 /* ------------------------------------------
    LOGIN FORM
 ------------------------------------------ */
+
+document.addEventListener(
+"DOMContentLoaded",
+()=>{
 
 const loginForm =
 document.getElementById(
@@ -37,6 +27,13 @@ loginUser
 );
 
 }
+
+console.log(
+"Auth System Loaded"
+);
+
+}
+);
 
 /* ------------------------------------------
    LOGIN
@@ -76,12 +73,6 @@ return;
 
 }
 
-/* ===========================
-ONLINE LOGIN
-=========================== */
-
-if(navigator.onLine){
-
 try{
 
 statusBox.innerHTML =
@@ -91,9 +82,15 @@ statusBox.style.color =
 "green";
 
 const response =
-await fetch(API_URL,{
-
+await fetch(
+API_URL,
+{
 method:"POST",
+
+headers:{
+"Content-Type":
+"application/json"
+},
 
 body:JSON.stringify({
 
@@ -105,12 +102,19 @@ password:password
 
 })
 
-});
+}
+);
+
+const text =
+await response.text();
+
+console.log(
+"SERVER RESPONSE:",
+text
+);
 
 const data =
-await response.json();
-
-/* SUCCESS */
+JSON.parse(text);
 
 if(data.success){
 
@@ -120,30 +124,56 @@ data.user;
 /* SAVE SESSION */
 
 localStorage.setItem(
-
 "currentUser",
-
 JSON.stringify(user)
-
 );
 
 /* CACHE USER */
 
+if(
+typeof updateRecord ===
+"function"
+){
+
 await updateRecord(
 "users",
 {
-userID:user.id,
-fullName:user.name,
-role:user.role,
-password:password
+userID:
+user.userID,
+
+fullName:
+user.fullName,
+
+role:
+user.role,
+
+password:
+password
 }
 );
 
+}
+
 /* AUDIT */
 
+if(
+typeof loginAudit ===
+"function"
+){
+
 await loginAudit(
-user.id
+user.userID
 );
+
+}
+
+/* SUCCESS */
+
+statusBox.innerHTML =
+"Login successful.";
+
+statusBox.style.color =
+"green";
 
 /* REDIRECT */
 
@@ -163,9 +193,13 @@ statusBox.innerHTML =
 statusBox.style.color =
 "red";
 
-}catch(error){
+}
+catch(error){
 
-console.log(error);
+console.error(
+"LOGIN ERROR:",
+error
+);
 
 statusBox.innerHTML =
 "Server unavailable.";
@@ -173,19 +207,9 @@ statusBox.innerHTML =
 statusBox.style.color =
 "red";
 
-}
-
-}
-
-/* ===========================
-OFFLINE LOGIN
-=========================== */
-
-else{
-
-offlineLogin(
-userID,
-password
+alert(
+"LOGIN ERROR\n\n" +
+error.message
 );
 
 }
@@ -206,6 +230,8 @@ document.getElementById(
 "loginStatus"
 );
 
+try{
+
 const user =
 await getRecord(
 "users",
@@ -225,7 +251,8 @@ return;
 }
 
 if(
-user.password !== password
+user.password !==
+password
 ){
 
 statusBox.innerHTML =
@@ -238,27 +265,38 @@ return;
 
 }
 
-/* SAVE SESSION */
-
 localStorage.setItem(
-
 "currentUser",
-
 JSON.stringify(user)
-
 );
 
-/* AUDIT */
+if(
+typeof loginAudit ===
+"function"
+){
 
 await loginAudit(
 user.userID
 );
 
-/* REDIRECT */
+}
 
 redirectByRole(
 user.role
 );
+
+}
+catch(error){
+
+console.error(error);
+
+statusBox.innerHTML =
+"Offline login failed.";
+
+statusBox.style.color =
+"red";
+
+}
 
 }
 
@@ -268,14 +306,27 @@ user.role
 
 async function logout(){
 
+try{
+
 const user =
 getCurrentUser();
 
-if(user){
+if(
+user &&
+typeof logoutAudit ===
+"function"
+){
 
 await logoutAudit(
 user.userID
 );
+
+}
+
+}
+catch(error){
+
+console.error(error);
 
 }
 
@@ -310,7 +361,7 @@ return JSON.parse(user);
 }
 
 /* ------------------------------------------
-   CHECK LOGIN
+   REQUIRE LOGIN
 ------------------------------------------ */
 
 function requireLogin(){
@@ -322,6 +373,64 @@ if(!user){
 
 window.location =
 "login.html";
+
+}
+
+}
+
+/* ------------------------------------------
+   SESSION CHECK
+------------------------------------------ */
+
+function isLoggedIn(){
+
+return !!localStorage.getItem(
+"currentUser"
+);
+
+}
+
+/* ------------------------------------------
+   DISPLAY USER
+------------------------------------------ */
+
+function displayUserInfo(){
+
+const user =
+getCurrentUser();
+
+if(!user){
+
+return;
+
+}
+
+const userName =
+document.getElementById(
+"userName"
+);
+
+const userRole =
+document.getElementById(
+"userRole"
+);
+
+if(userName){
+
+userName.innerHTML =
+
+user.fullName ||
+user.name ||
+"Unknown User";
+
+}
+
+if(userRole){
+
+userRole.innerHTML =
+
+user.role ||
+"Unknown Role";
 
 }
 
@@ -353,13 +462,13 @@ window.location =
 "dashboard.html";
 break;
 
-case "CHO":
+case "CHN":
 
 window.location =
 "dashboard.html";
 break;
 
-case "CHN":
+case "CHO":
 
 window.location =
 "dashboard.html";
@@ -397,76 +506,3 @@ window.location =
 }
 
 }
-
-
-/* ------------------------------------------
-   USER INFO
------------------------------------------- */
-
-function displayUserInfo(){
-
-const user =
-getCurrentUser();
-
-if(!user){
-
-return;
-
-}
-
-const userName =
-document.getElementById(
-"userName"
-);
-
-const userRole =
-document.getElementById(
-"userRole"
-);
-
-if(userName){
-
-userName.innerHTML =
-user.fullName ||
-user.name;
-
-}
-
-if(userRole){
-
-userRole.innerHTML =
-user.role;
-
-}
-
-}
-
-/* ------------------------------------------
-   SESSION CHECK
------------------------------------------- */
-
-function isLoggedIn(){
-
-const user =
-localStorage.getItem(
-"currentUser"
-);
-
-return !!user;
-
-}
-
-/* ------------------------------------------
-   AUTO START
------------------------------------------- */
-
-document.addEventListener(
-"DOMContentLoaded",
-()=>{
-
-console.log(
-"Auth System Loaded"
-);
-
-}
-);
