@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Laboratory Department</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<link rel="manifest"
+href="manifest.json">
+
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+<div>
+
+<h2>Laboratory Department</h2>
+
+<p>Sample Collection & Test Reporting</p>
+
+</div>
+
+<div class="user-panel">
+
+<strong id="userName">
+Loading...
+</strong>
+
+<button
+class="logout-btn"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+</header>
+
+<div class="dashboard-main">
+
+<section class="dashboard-section">
+
+<h2>Laboratory Test Entry</h2>
+
+<form id="labForm">
+
+<div class="form-group">
+
+<label>
+Patient ID
+</label>
+
+<input
+type="text"
+id="patientID"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Patient Name
+</label>
+
+<input
+type="text"
+id="patientName"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Test Type
+</label>
+
+<select id="testType">
+
+<option>Malaria Test</option>
+<option>Full Blood Count</option>
+<option>Urinalysis</option>
+<option>Blood Sugar</option>
+<option>Pregnancy Test</option>
+<option>Stool Examination</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Sample Type
+</label>
+
+<select id="sampleType">
+
+<option>Blood</option>
+<option>Urine</option>
+<option>Stool</option>
+<option>Sputum</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Result
+</label>
+
+<textarea
+id="result"
+rows="4"></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Remarks
+</label>
+
+<textarea
+id="remarks"
+rows="3"></textarea>
+
+</div>
+
+<div class="quick-actions">
+
+<button
+type="button"
+onclick="saveLabRecord()">
+
+Save Draft
+
+</button>
+
+<button
+type="button"
+onclick="clearLabForm()">
+
+Clear
+
+</button>
+
+</div>
+
+</form>
+
+</section>
+
+<section class="dashboard-section">
+
+<h2>Laboratory Records</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Patient</th>
+<th>Test</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="labTable">
+
+<tr>
+
+<td colspan="4">
+
+No Records
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<script src="database.js"></script>
+<script src="audit.js"></script>
+<script src="auth.js"></script>
+<script src="laboratory.js"></script>
+
+</body>
+
+</html>

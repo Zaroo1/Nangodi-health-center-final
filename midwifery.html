@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Midwifery Department
+</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<link rel="manifest"
+href="manifest.json">
+
+<meta name="theme-color"
+content="#008751">
+
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+<div>
+
+<h2>
+Midwifery Department
+</h2>
+
+<p>
+ANC, Delivery & Maternal Care
+</p>
+
+</div>
+
+<div class="user-panel">
+
+<strong id="userName">
+Loading...
+</strong>
+
+<button
+class="logout-btn"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+</header>
+
+<div class="dashboard-main">
+
+<!-- ANC FORM -->
+
+<section class="dashboard-section">
+
+<h2>
+Antenatal Care Registration
+</h2>
+
+<form id="ancForm">
+
+<div class="form-group">
+
+<label>
+Record ID
+</label>
+
+<input
+type="text"
+id="recordID"
+readonly>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Patient ID
+</label>
+
+<input
+type="text"
+id="patientID">
+
+</div>
+
+<div class="form-group">
+
+<label>
+Patient Name
+</label>
+
+<input
+type="text"
+id="patientName"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>
+ANC Visit Number
+</label>
+
+<input
+type="number"
+id="ancVisitNumber">
+
+</div>
+
+<div class="form-group">
+
+<label>
+Expected Delivery Date
+</label>
+
+<input
+type="date"
+id="edd">
+
+</div>
+
+<div class="form-group">
+
+<label>
+Risk Status
+</label>
+
+<select id="riskStatus">
+
+<option>
+Low Risk
+</option>
+
+<option>
+Moderate Risk
+</option>
+
+<option>
+High Risk
+</option>
+
+</select>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Blood Pressure
+</label>
+
+<input
+type="text"
+id="bloodPressure">
+
+</div>
+
+<div class="form-group">
+
+<label>
+Weight (kg)
+</label>
+
+<input
+type="number"
+step="0.1"
+id="weight">
+
+</div>
+
+<div class="form-group">
+
+<label>
+Fundal Height
+</label>
+
+<input
+type="text"
+id="fundalHeight">
+
+</div>
+
+<div class="form-group">
+
+<label>
+Foetal Heart Rate
+</label>
+
+<input
+type="text"
+id="fetalHeartRate">
+
+</div>
+
+<div class="form-group">
+
+<label>
+Clinical Notes
+</label>
+
+<textarea
+id="clinicalNotes"
+rows="5"></textarea>
+
+</div>
+
+<div class="quick-actions">
+
+<button
+type="button"
+onclick="saveANCDraft()">
+
+Save Draft
+
+</button>
+
+<button
+type="button"
+onclick="markANCReady()">
+
+Ready For Submission
+
+</button>
+
+<button
+type="button"
+onclick="clearANCForm()">
+
+Clear
+
+</button>
+
+</div>
+
+</form>
+
+</section>
+
+<!-- SEARCH -->
+
+<section class="dashboard-section">
+
+<h2>
+Search ANC Records
+</h2>
+
+<input
+type="text"
+id="searchANC"
+placeholder="Patient Name">
+
+<button
+onclick="searchANC()">
+
+Search
+
+</button>
+
+<div id="ancSearchResults">
+
+</div>
+
+</section>
+
+<!-- DRAFTS -->
+
+<section class="dashboard-section">
+
+<h2>
+ANC Draft Records
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Patient</th>
+<th>Visit</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="ancDraftTable">
+
+<tr>
+
+<td colspan="4">
+
+No Records
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<script src="database.js"></script>
+<script src="audit.js"></script>
+<script src="auth.js"></script>
+<script src="midwifery.js"></script>
+
+</body>
+
+</html>

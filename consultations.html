@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Consultation Department
+</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<link rel="manifest"
+href="manifest.json">
+
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+<div>
+
+<h2>
+Consultation Module
+</h2>
+
+<p>
+Physician Assistant Clinical Records
+</p>
+
+</div>
+
+<div class="user-panel">
+
+<strong id="userName">
+Loading...
+</strong>
+
+<button
+class="logout-btn"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+</header>
+
+<div class="dashboard-main">
+
+<section class="dashboard-section">
+
+<h2>
+Patient Consultation
+</h2>
+
+<form id="consultationForm">
+
+<div class="form-group">
+
+<label>
+Patient ID
+</label>
+
+<input
+type="text"
+id="patientID"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Patient Name
+</label>
+
+<input
+type="text"
+id="patientName"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Symptoms
+</label>
+
+<textarea
+id="symptoms"
+rows="4"></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Vital Signs
+</label>
+
+<textarea
+id="vitalSigns"
+rows="3"></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Diagnosis
+</label>
+
+<textarea
+id="diagnosis"
+rows="4"></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Treatment
+</label>
+
+<textarea
+id="treatment"
+rows="4"></textarea>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Referral Information
+</label>
+
+<textarea
+id="referral"
+rows="3"></textarea>
+
+</div>
+
+<div class="quick-actions">
+
+<button
+type="button"
+onclick="saveConsultation()">
+
+Save Draft
+
+</button>
+
+<button
+type="button"
+onclick="clearConsultationForm()">
+
+Clear
+
+</button>
+
+</div>
+
+</form>
+
+</section>
+
+<section class="dashboard-section">
+
+<h2>
+Consultation Records
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Patient</th>
+<th>Diagnosis</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="consultationTable">
+
+<tr>
+
+<td colspan="4">
+
+No Records
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+
+</section>
+
+</div>
+
+<script src="database.js"></script>
+<script src="audit.js"></script>
+<script src="auth.js"></script>
+<script src="consultations.js"></script>
+
+</body>
+
+</html>

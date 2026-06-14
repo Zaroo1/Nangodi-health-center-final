@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>
+Pharmacy Department
+</title>
+
+<link rel="stylesheet"
+href="style.css">
+
+<link rel="manifest"
+href="manifest.json">
+
+</head>
+
+<body>
+
+<header class="dashboard-header">
+
+<div>
+
+<h2>
+Pharmacy Department
+</h2>
+
+<p>
+Inventory & Dispensing System
+</p>
+
+</div>
+
+<div class="user-panel">
+
+<strong id="userName">
+Loading...
+</strong>
+
+<button
+class="logout-btn"
+onclick="logout()">
+
+Logout
+
+</button>
+
+</div>
+
+</header>
+
+<div class="dashboard-main">
+
+<section class="dashboard-section">
+
+<h2>
+Drug Inventory Entry
+</h2>
+
+<form id="drugForm">
+
+<div class="form-group">
+
+<label>
+Drug Name
+</label>
+
+<input
+type="text"
+id="drugName"
+required>
+
+</div>
+
+<div class="form-group">
+
+<label>
+Quantity Available
+</label>
+
+<input
+type="number"
+id="quantity">
+
+</div>
+
+<div class="form-group">
+
+<label>
+Expiry Date
+</label>
+
+<input
+type="date"
+id="expiryDate">
+
+</div>
+
+<div class="form-group">
+
+<label>
+Batch Number
+</label>
+
+<input
+type="text"
+id="batchNumber">
+
+</div>
+
+<div class="quick-actions">
+
+<button
+type="button"
+onclick="saveDrug()">
+
+Save Drug
+
+</button>
+
+<button
+type="button"
+onclick="clearDrugForm()">
+
+Clear
+
+</button>
+
+</div>
+
+</form>
+
+</section>
+
+<section class="dashboard-section">
+
+<h2>
+Low Stock Alerts
+</h2>
+
+<div id="lowStockContainer">
+
+<p>
+No alerts.
+</p>
+
+</div>
+
+</section>
+
+<section class="dashboard-section">
+
+<h2>
+Inventory Records
+</h2>
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Drug</th>
+<th>Quantity</th>
+<th>Expiry</th>
+<th>Status</th>
+<th>Actions</th>
+
+</tr>
+
+</thead>
+
+<tbody id="drugTable">
+
+<tr>
+
+<td colspan="5">
+
+No records
+
+</td>
+
+</tr>
+
+</tbody>
+
+</table>
+</section>
+
+</div>
+
+<script src="database.js"></script>
+<script src="audit.js"></script>
+<script src="auth.js"></script>
+<script src="pharmacy.js"></script>
+
+</body>
+
+</html>
