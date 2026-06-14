@@ -1,43 +1,43 @@
 /* ==========================================
-   NANGODI HEALTH CENTRE
-   AUTHENTICATION SYSTEM
+NANGODI HEALTH CENTRE
+AUTHENTICATION SYSTEM
 ========================================== */
 
 const API_URL =
-"https://script.google.com/macros/s/AKfycbyVdl44SaZgzk5NZ0hA3Y2MkG_HDKXZQCsmlxbWsKww2HMjI99JSTmMVEoJwJStgL-zXw/exec";
+“https://script.google.com/macros/s/AKfycbyVdl44SaZgzk5NZ0hA3Y2MkG_HDKXZQCsmlxbWsKww2HMjI99JSTmMVEoJwJStgL-zXw/exec”;
 
-/* ------------------------------------------
-   LOGIN FORM
------------------------------------------- */
+/* ==========================================
+STARTUP
+========================================== */
 
 document.addEventListener(
-"DOMContentLoaded",
+“DOMContentLoaded”,
 ()=>{
 
 const loginForm =
 document.getElementById(
-"loginForm"
+“loginForm”
 );
 
 if(loginForm){
 
 loginForm.addEventListener(
-"submit",
+“submit”,
 loginUser
 );
 
 }
 
 console.log(
-"Auth System Loaded"
+“Auth System Loaded”
 );
 
 }
 );
 
-/* ------------------------------------------
-   LOGIN
------------------------------------------- */
+/* ==========================================
+LOGIN
+========================================== */
 
 async function loginUser(event){
 
@@ -45,17 +45,17 @@ event.preventDefault();
 
 const userID =
 document.getElementById(
-"userID"
+“userID”
 ).value.trim();
 
 const password =
 document.getElementById(
-"password"
+“password”
 ).value.trim();
 
 const statusBox =
 document.getElementById(
-"loginStatus"
+“loginStatus”
 );
 
 if(
@@ -64,10 +64,10 @@ if(
 ){
 
 statusBox.innerHTML =
-"Please enter User ID and Password.";
+“Please enter User ID and Password.”;
 
 statusBox.style.color =
-"red";
+“red”;
 
 return;
 
@@ -76,45 +76,30 @@ return;
 try{
 
 statusBox.innerHTML =
-"Authenticating...";
+“Authenticating…”;
 
 statusBox.style.color =
-"green";
+“green”;
+
+const url =
+
+API_URL +
+
+“?action=login” +
+
+“&userID=” +
+encodeURIComponent(userID) +
+
+“&password=” +
+encodeURIComponent(password);
 
 const response =
-await fetch(
-API_URL,
-{
-method:"POST",
-
-headers:{
-"Content-Type":
-"application/json"
-},
-
-body:JSON.stringify({
-
-action:"login",
-
-userID:userID,
-
-password:password
-
-})
-
-}
-);
-
-const text =
-await response.text();
-
-console.log(
-"SERVER RESPONSE:",
-text
-);
+await fetch(url);
 
 const data =
-JSON.parse(text);
+await response.json();
+
+console.log(data);
 
 if(data.success){
 
@@ -124,19 +109,22 @@ data.user;
 /* SAVE SESSION */
 
 localStorage.setItem(
-"currentUser",
+
+“currentUser”,
+
 JSON.stringify(user)
+
 );
 
 /* CACHE USER */
 
 if(
 typeof updateRecord ===
-"function"
+“function”
 ){
 
 await updateRecord(
-"users",
+“users”,
 {
 userID:
 user.userID,
@@ -158,7 +146,7 @@ password
 
 if(
 typeof loginAudit ===
-"function"
+“function”
 ){
 
 await loginAudit(
@@ -170,10 +158,10 @@ user.userID
 /* SUCCESS */
 
 statusBox.innerHTML =
-"Login successful.";
+“Login successful.”;
 
 statusBox.style.color =
-"green";
+“green”;
 
 /* REDIRECT */
 
@@ -188,27 +176,27 @@ return;
 /* FAILED */
 
 statusBox.innerHTML =
-"Invalid credentials.";
+“Invalid credentials.”;
 
 statusBox.style.color =
-"red";
+“red”;
 
 }
 catch(error){
 
 console.error(
-"LOGIN ERROR:",
+“LOGIN ERROR:”,
 error
 );
 
 statusBox.innerHTML =
-"Server unavailable.";
+“Server unavailable.”;
 
 statusBox.style.color =
-"red";
+“red”;
 
 alert(
-"LOGIN ERROR\n\n" +
+“LOGIN ERROR\n\n” +
 error.message
 );
 
@@ -216,9 +204,9 @@ error.message
 
 }
 
-/* ------------------------------------------
-   OFFLINE LOGIN
------------------------------------------- */
+/* ==========================================
+OFFLINE LOGIN
+========================================== */
 
 async function offlineLogin(
 userID,
@@ -227,24 +215,24 @@ password
 
 const statusBox =
 document.getElementById(
-"loginStatus"
+“loginStatus”
 );
 
 try{
 
 const user =
 await getRecord(
-"users",
+“users”,
 userID
 );
 
 if(!user){
 
 statusBox.innerHTML =
-"No cached account found.";
+“No cached account found.”;
 
 statusBox.style.color =
-"red";
+“red”;
 
 return;
 
@@ -256,23 +244,23 @@ password
 ){
 
 statusBox.innerHTML =
-"Incorrect password.";
+“Incorrect password.”;
 
 statusBox.style.color =
-"red";
+“red”;
 
 return;
 
 }
 
 localStorage.setItem(
-"currentUser",
+“currentUser”,
 JSON.stringify(user)
 );
 
 if(
 typeof loginAudit ===
-"function"
+“function”
 ){
 
 await loginAudit(
@@ -291,18 +279,18 @@ catch(error){
 console.error(error);
 
 statusBox.innerHTML =
-"Offline login failed.";
+“Offline login failed.”;
 
 statusBox.style.color =
-"red";
+“red”;
 
 }
 
 }
 
-/* ------------------------------------------
-   LOGOUT
------------------------------------------- */
+/* ==========================================
+LOGOUT
+========================================== */
 
 async function logout(){
 
@@ -314,7 +302,7 @@ getCurrentUser();
 if(
 user &&
 typeof logoutAudit ===
-"function"
+“function”
 ){
 
 await logoutAudit(
@@ -331,23 +319,23 @@ console.error(error);
 }
 
 localStorage.removeItem(
-"currentUser"
+“currentUser”
 );
 
 window.location =
-"login.html";
+“login.html”;
 
 }
 
-/* ------------------------------------------
-   GET CURRENT USER
------------------------------------------- */
+/* ==========================================
+CURRENT USER
+========================================== */
 
 function getCurrentUser(){
 
 const user =
 localStorage.getItem(
-"currentUser"
+“currentUser”
 );
 
 if(!user){
@@ -360,9 +348,9 @@ return JSON.parse(user);
 
 }
 
-/* ------------------------------------------
-   REQUIRE LOGIN
------------------------------------------- */
+/* ==========================================
+REQUIRE LOGIN
+========================================== */
 
 function requireLogin(){
 
@@ -372,27 +360,27 @@ getCurrentUser();
 if(!user){
 
 window.location =
-"login.html";
+“login.html”;
 
 }
 
 }
 
-/* ------------------------------------------
-   SESSION CHECK
------------------------------------------- */
+/* ==========================================
+SESSION CHECK
+========================================== */
 
 function isLoggedIn(){
 
 return !!localStorage.getItem(
-"currentUser"
+“currentUser”
 );
 
 }
 
-/* ------------------------------------------
-   DISPLAY USER
------------------------------------------- */
+/* ==========================================
+DISPLAY USER
+========================================== */
 
 function displayUserInfo(){
 
@@ -407,12 +395,12 @@ return;
 
 const userName =
 document.getElementById(
-"userName"
+“userName”
 );
 
 const userRole =
 document.getElementById(
-"userRole"
+“userRole”
 );
 
 if(userName){
@@ -420,8 +408,7 @@ if(userName){
 userName.innerHTML =
 
 user.fullName ||
-user.name ||
-"Unknown User";
+“Unknown User”;
 
 }
 
@@ -430,79 +417,19 @@ if(userRole){
 userRole.innerHTML =
 
 user.role ||
-"Unknown Role";
+“Unknown Role”;
 
 }
 
 }
 
-/* ------------------------------------------
-   ROLE REDIRECTION
------------------------------------------- */
+/* ==========================================
+ROLE REDIRECTION
+========================================== */
 
 function redirectByRole(role){
 
-switch(role){
-
-case "ADMIN":
-
 window.location =
-"dashboard.html";
-break;
-
-case "NURSE":
-
-window.location =
-"dashboard.html";
-break;
-
-case "MIDWIFE":
-
-window.location =
-"dashboard.html";
-break;
-
-case "CHN":
-
-window.location =
-"dashboard.html";
-break;
-
-case "CHO":
-
-window.location =
-"dashboard.html";
-break;
-
-case "PA":
-
-window.location =
-"dashboard.html";
-break;
-
-case "LAB":
-
-window.location =
-"dashboard.html";
-break;
-
-case "PHARMACY":
-
-window.location =
-"dashboard.html";
-break;
-
-case "PUBLIC_HEALTH":
-
-window.location =
-"dashboard.html";
-break;
-
-default:
-
-window.location =
-"dashboard.html";
-
-}
+“dashboard.html”;
 
 }
